@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch — Movie Recommendations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">
+        <span class="logo-icon">🎬</span>
+        Cine<span>Match</span>
+      </a>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="search-input" type="text" placeholder="Search movies…" autocomplete="off" />
+      </div>
+
+      <div class="user-badge">
+        👤 &nbsp;<strong id="user-id">user_…</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">AI-Powered · Content &amp; Collaborative Filtering</div>
+      <h1>Find Your Next<br><em>Favourite Film</em></h1>
+      <p>Rate movies you've seen. Our algorithms learn your taste and surface movies you'll actually enjoy.</p>
+
+      <!-- Genre filter pills -->
+      <div id="genre-filters" class="genre-filters">
+        <span class="genre-pill active" data-genre="All">All</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- ── Recommendations Section ── -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">✨ <span>Recommended</span> For You</h2>
+        <span class="section-sub" id="algo-badge">Content-Based · Genre: Drama</span>
+      </div>
+
+      <!-- Algorithm tabs -->
+      <div class="rec-tabs">
+        <button class="rec-tab active" data-tab="content">📽 Content-Based</button>
+        <button class="rec-tab" data-tab="collaborative">👥 Collaborative</button>
+        <button class="rec-tab" data-tab="hybrid">⚡ Hybrid</button>
+      </div>
+
+      <div id="rec-grid" class="movies-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- ── Browse All ── -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">🎞 <span>Browse</span> All Movies</h2>
+        <span class="section-sub">Click a movie to rate it</span>
+      </div>
+      <div id="browse-grid" class="movies-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </div><!-- /container -->
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>CineMatch · Movie Recommendation System · Built with Flask + Vanilla JS</p>
+      <div class="footer-algo">
+        <div class="algo-info">
+          <h4>📽 Content-Based Filtering</h4>
+          <p>Recommends movies with similar genres using cosine similarity on genre vectors. No ratings needed — works for new users.</p>
+        </div>
+        <div class="algo-info">
+          <h4>👥 Collaborative Filtering</h4>
+          <p>Finds users with similar tastes using Pearson correlation. Predicts ratings for movies you haven't seen yet.</p>
+        </div>
+        <div class="algo-info">
+          <h4>⚡ Hybrid</h4>
+          <p>Combines both methods: collaborative picks first, content fills the gaps. Best of both worlds.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Movie Detail Modal ── -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-hero">
+        <img id="modal-poster" src="" alt="" class="modal-poster" />
+        <button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-meta" class="modal-meta"></p>
+        <p id="modal-director" class="modal-meta" style="margin-bottom:12px"></p>
+        <p id="modal-desc" class="modal-desc"></p>
+
+        <p class="modal-rate-label">Rate this movie:</p>
+        <div id="modal-stars" class="star-rating"></div>
+        <button id="rate-submit" class="rate-submit">Save Rating</button>
+        <p class="rate-success">✅ Rating saved! Recommendations updated.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ── -->
+  <div id="toast" class="toast">
+    <div class="toast-title"></div>
+    <div class="toast-body"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
