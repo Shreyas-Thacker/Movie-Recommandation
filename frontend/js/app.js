@@ -3,7 +3,7 @@
  * Handles API calls, rendering, ratings, and recommendations
  */
 
-const API = "http://localhost:5000/api";
+const API = "https://movie-recommandation-iota.vercel.app/api";
 
 // ── State ──────────────────────────────────────────────
 let state = {
