@@ -3,7 +3,7 @@
  * Handles API calls, rendering, ratings, and recommendations
  */
 
-const API = "https://movie-recommandation-iota.vercel.app/api";
+const API = "https://movie-recommandation-2-bmva.onrender.com/api";
 
 // ── State ──────────────────────────────────────────────
 let state = {
